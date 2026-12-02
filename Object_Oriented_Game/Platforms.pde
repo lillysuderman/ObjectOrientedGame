@@ -18,4 +18,6 @@ class Platform {
      fill(c);
      rect(xpos, ypos, 140, 20);
    }
+   
+   
 }
