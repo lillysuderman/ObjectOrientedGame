@@ -6,16 +6,16 @@ class Platform {
   float ypos;
 
 //constructior
-   Platform(){
+   Platform(float tempXpos, float tempYpos){
      c = color(255);
-     xpos = 340;
-     ypos = height/2;
+     xpos = tempXpos;
+     ypos = tempYpos;
    }
  
 // functionality
    void display() {
      rectMode(CENTER);
      fill(c);
-     rect(xpos, ypos, 120, 20);
+     rect(xpos, ypos, 140, 20);
    }
 }

@@ -2,12 +2,17 @@
 //Step 1 Declare an Object
 Platform myPlatform1;
 Platform myPlatform2;
+Platform myPlatform3;
+Platform myPlatform4;
 
 void setup(){
   size(400, 400);
   
 // Step 2 Initialize The object
-myPlatform1 = new Platform();
+myPlatform1 = new Platform(340, height/1.5);
+myPlatform2 = new Platform(width/2.5, 370);
+myPlatform3 = new Platform(width/4, height/2.5);
+myPlatform4 = new Platform(340, height/4);
 }
 
 void draw(){
@@ -15,4 +20,7 @@ void draw(){
 
 //Step 3 call methods on the object
 myPlatform1.display();
+myPlatform2.display();
+myPlatform3.display();
+myPlatform4.display();
 }
