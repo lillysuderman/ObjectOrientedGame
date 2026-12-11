@@ -23,31 +23,48 @@ void move() {
   if(goLeft){
     vel.x = -5;
   }
-  else if(goRight){
+  if(goRight){
     vel.x = 5;
   }
-  else {
+  
+  // Resource: https://www.youtube.com/watch?v=c9ZxyS2vyiM&t=9s
+  
+  if(!goLeft && !goRight){
     vel.x = 0;
+  } else if (goLeft && goRight){ 
+    vel.x = 0;
+  }
+  if(goUp) {
+    vel.y = -5;
+  }
+  if(goDown) {
+    vel.y = 5;
+  }
+  if(!goUp && !goDown){
+    vel.y = 0;
+  } else if (goUp && goDown){
+    vel.y = 0;
   }
     pos.add(vel);
 
 }
+}
 
 // Resources: https://www.youtube.com/watch?v=uYM0lX9cSbs
 
-void jump() { 
-  if(keyPressed && (key == 'w')){
-    vel.y = -20;
-    acc.y = 9.8;
-  }
-  if (pos.y >= 370) {
-    acc.y = 0;
-    vel.y = 0;
-    pos.y = 370;
-  }
+//void jump() { 
+//  if(keyPressed && (key == 'w')){
+//    vel.y = -20;
+//    acc.y = 9.8;
+//  }
+//  if (pos.y >= 370) {
+//    acc.y = 0;
+//    vel.y = 0;
+//    pos.y = 370;
+//  }
   
-  pos.add(vel);
-  vel.add(acc);
-}
-}
+//  pos.add(vel);
+//  vel.add(acc);
+//}
+//}
   

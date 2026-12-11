@@ -6,10 +6,10 @@ class Platform {
   float ypos;
 
 //constructior
-   Platform(float tempXpos, float tempYpos){
+   Platform(float startXpos, float startYpos){
      c = color(255);
-     xpos = tempXpos;
-     ypos = tempYpos;
+     xpos = startXpos;
+     ypos = startYpos;
    }
  
 // functionality

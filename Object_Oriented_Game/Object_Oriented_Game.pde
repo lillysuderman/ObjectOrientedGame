@@ -9,7 +9,8 @@ Player Player1;
 
 boolean goLeft = false;
 boolean goRight = false;
-
+boolean goUp = false;
+boolean goDown = false;
 
 void setup(){
   size(400, 400);
@@ -46,6 +47,14 @@ if(key == 'd' || keyCode == RIGHT) {
 goRight = true;
 }
 
+if(key == 'w' || keyCode == UP) {
+goUp = true;
+}
+
+if(key == 's' || keyCode == DOWN) {
+goDown = true;
+}
+
 }
     
 void keyReleased(){
@@ -55,6 +64,14 @@ goLeft = false;
 
 if(key == 'd' || keyCode == RIGHT) {
 goRight = false;
+}
+
+if(key == 'w' || keyCode == UP) {
+goUp = false;
+}
+
+if(key == 's' || keyCode == DOWN) {
+goDown = false;
 }
 
 }
