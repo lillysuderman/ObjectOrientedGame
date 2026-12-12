@@ -13,7 +13,7 @@ class Spikes{
   
   void display(){
     fill(c);
-    for(int x = 0; x < width; x += w){
+    for(int x = 0; x < width; x += w){ //loop to draw spikes
       triangle(x, height, x + w/2, height - h, x + w, height);
     }
   }
