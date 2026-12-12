@@ -1,4 +1,5 @@
 int size = 50;
+
 PVector pos = new PVector(400/2 - size/2 , 20);
 PVector vel = new PVector(0, 0);
 PVector acc = new PVector(0,0);
@@ -7,6 +8,8 @@ class Player{
   color c;
   float xpos;
   float ypos;
+  float w = 50;
+  float h = 50;
   float speed;
 
   Player(){
@@ -15,7 +18,7 @@ class Player{
   
   void display(){
     fill(c);
-    ellipse(pos.x, pos.y, size, size); 
+    ellipse(pos.x, pos.y, w, h); 
 }
 
 void move() {
@@ -46,25 +49,8 @@ void move() {
     vel.y = 0;
   }
     pos.add(vel);
+    xpos = pos.x;
+    ypos = pos.y;
 
 }
 }
-
-// Resources: https://www.youtube.com/watch?v=uYM0lX9cSbs
-
-//void jump() { 
-//  if(keyPressed && (key == 'w')){
-//    vel.y = -20;
-//    acc.y = 9.8;
-//  }
-//  if (pos.y >= 370) {
-//    acc.y = 0;
-//    vel.y = 0;
-//    pos.y = 370;
-//  }
-  
-//  pos.add(vel);
-//  vel.add(acc);
-//}
-//}
-  

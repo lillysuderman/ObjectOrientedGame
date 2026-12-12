@@ -12,6 +12,7 @@ boolean goRight = false;
 boolean goUp = false;
 boolean goDown = false;
 
+
 void setup(){
   size(400, 400);
   
@@ -25,6 +26,7 @@ Player1 = new Player();
 }
 
 void draw(){
+  
   background(0);
 
 //Step 3 call methods on the object
@@ -36,6 +38,46 @@ myPlatform4.display();
 Player1.display();
 Player1.move();
 
+//Intersection for platform 1
+if(platIntersect( Player1, myPlatform1)){ 
+  fill(255);
+  rect(width/2, height/2, width, height);
+}
+//Intersection for platform 2
+if(platIntersect( Player1, myPlatform2)){
+  fill(255);
+  rect(width/2, height/2, width, height);
+}
+//Intersection for platform 3
+if(platIntersect( Player1, myPlatform3)){
+  fill(255);
+  rect(width/2, height/2, width, height);
+}
+//Intersection for platform 4
+if(platIntersect( Player1, myPlatform4)){
+  fill(255);
+  rect(width/2, height/2, width, height);
+}
+}
+
+// Reference: https://www.youtube.com/watch?v=c9ZxyS2vyiM&t=9s
+boolean platIntersect(Player p1, Platform p2) {
+  //what is the dis on x-axis
+  float disX = p1.xpos - p2.xpos;
+  //what is the dis on y-axis
+  float disY = p1.ypos - p2.ypos;
+  
+  //what is the combined half-widths
+  float combinedHW = p1.w/2 + p2.w/2;
+  //what is the combined half-heights
+  float combinedHH = p1.h/2 + p2.h/2;
+  
+  //check for intersection on x and y
+  if(abs(disX) < combinedHW && abs(disY) < combinedHH) {
+      return true;
+    } else{
+      return false;
+}
 }
 
 void keyPressed(){
