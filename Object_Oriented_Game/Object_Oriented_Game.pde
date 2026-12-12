@@ -4,6 +4,7 @@
 ////////////////////////////////////////////////////////////////////////////////////
 Player Player1;
 Spikes spikes;
+Win End;
 
 boolean goLeft = false;
 boolean goRight = false;
@@ -11,6 +12,7 @@ boolean goUp = false;
 boolean goDown = false;
 
 boolean gameOver = false;
+boolean gameWin = false;
 
 Platform [] platforms;
 
@@ -26,6 +28,8 @@ platforms[3] = new Platform(90, 100);
 Player1 = new Player();
 
 spikes = new Spikes(150, 390);
+
+End = new Win(50, 52);
 }
 
 void draw(){
@@ -34,6 +38,11 @@ void draw(){
   
   if(gameOver){
     drawEndScreen();
+    return;
+  }
+  
+  if(gameWin){
+    drawWinScreen();
     return;
   }
 
@@ -48,10 +57,12 @@ for(int i = 0; i < platforms.length; i++){
 }
 
 if(hitSpikes(Player1, spikes)){ 
- fill(255);
- rect(0, 0, width, height);
  gameOver = true;
+} else if(hitEnd(Player1, End)){ 
+ gameWin = true;
 }
+
+End.display();
 
 Player1.display();
 Player1.move();
@@ -63,9 +74,13 @@ spikes.display();
 void resetGame(){
   pos.set(290, 295); //https://processing.org/reference/set_.html
   vel.set(0,0);
+  Player1.xpos = pos.x; //sync so collision checks the new pos
+  Player1.ypos = pos.y;
   Player1.connected = false;
   gameOver = false;
+  gameWin = false;
 }
+
 
 //(John McCffrey, 2015)
 //platform intersection
@@ -108,9 +123,30 @@ boolean hitSpikes(Player p, Spikes s){
 }
 }
 
+// end state intersection
+
+boolean hitEnd(Player p, Win e){
+  //what is the dis on x-axis
+  float disX = p.xpos - e.xpos;
+  //what is the dis on y-axis
+  float disY = p.ypos - e.ypos;
+  
+  //what is the combined half-widths
+  float combinedHW = p.w/2 + e.w/2;
+  //what is the combined half-heights
+  float combinedHH = p.h/2 + e.h/2;
+  
+  //check for intersection on x and y
+  if(abs(disX) < combinedHW && abs(disY) < combinedHH) {
+      return true;
+    } else{
+      return false;
+}
+}
+
 void keyPressed(){
   
-if(key == ' ' && gameOver){
+if(key == ' ' && (gameOver || gameWin)){
   resetGame();
 }
   
@@ -126,8 +162,10 @@ if(key == 'w' || keyCode == UP) {
 goUp = true;
 }
 }
+
     
 void keyReleased(){
+
 if(key == 'a' || keyCode == LEFT) {
 goLeft = false;
 }
