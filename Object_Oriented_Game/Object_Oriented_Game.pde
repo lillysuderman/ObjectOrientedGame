@@ -38,29 +38,37 @@ myPlatform4.display();
 Player1.display();
 Player1.move();
 
+
 //Intersection for platform 1
 if(platIntersect( Player1, myPlatform1)){ 
-  fill(255);
+  fill(255, 255, 0, 100);
   rect(width/2, height/2, width, height);
+  Player1.land(myPlatform1.ypos);
+}else{
+  Player1.connected = false;
 }
 //Intersection for platform 2
 if(platIntersect( Player1, myPlatform2)){
-  fill(255);
+  fill(255, 255, 0, 100);
   rect(width/2, height/2, width, height);
+  Player1.land(myPlatform2.ypos);
 }
 //Intersection for platform 3
 if(platIntersect( Player1, myPlatform3)){
-  fill(255);
+ fill(255, 255, 0, 100);
   rect(width/2, height/2, width, height);
+  Player1.land(myPlatform3.ypos);
 }
 //Intersection for platform 4
 if(platIntersect( Player1, myPlatform4)){
-  fill(255);
+  fill(255, 255, 0, 100);
   rect(width/2, height/2, width, height);
+  Player1.land(myPlatform4.ypos);
 }
+//(John McCffrey, 2015)
 }
 
-// Reference: https://www.youtube.com/watch?v=c9ZxyS2vyiM&t=9s
+//(John McCffrey, 2015)
 boolean platIntersect(Player p1, Platform p2) {
   //what is the dis on x-axis
   float disX = p1.xpos - p2.xpos;
