@@ -61,14 +61,6 @@ void move() {
     pos.y = 0;
     vel.y= 0;
   }
-  //if(goDown) {
-  //  vel.y = 5;
-  //}
-  //if(!goUp && !goDown){
-  //  vel.y = 0;
-  //} else if (goUp && goDown){
-  //  vel.y = 0;
-  //}
     pos.add(vel);
     xpos = pos.x;
     ypos = pos.y;

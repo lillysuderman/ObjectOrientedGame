@@ -1,10 +1,7 @@
-
-//Step 1 Declare an Object
-Platform myPlatform1;
-Platform myPlatform2;
-Platform myPlatform3;
-Platform myPlatform4;
-
+/////////////////////////////////////////////////////////////////////////////////////
+// Resource: Programming platform and jump using processing by John McCaffey
+//Link: https://www.youtube.com/watch?v=c9ZxyS2vyiM&t=9s
+////////////////////////////////////////////////////////////////////////////////////
 Player Player1;
 
 boolean goLeft = false;
@@ -12,15 +9,16 @@ boolean goRight = false;
 boolean goUp = false;
 boolean goDown = false;
 
+Platform [] platforms;
 
 void setup(){
   size(400, 400);
   
-// Step 2 Initialize The object
-myPlatform1 = new Platform(340, height/1.5);
-myPlatform2 = new Platform(width/2.5, 370);
-myPlatform3 = new Platform(width/4, height/2.5);
-myPlatform4 = new Platform(340, height/4);
+platforms = new Platform[4];
+platforms[0] = new Platform(290, 390);
+platforms[1] = new Platform(90, 280);
+platforms[2] = new Platform (330, 190);
+platforms[3] = new Platform(90, 110);
 
 Player1 = new Player();
 }
@@ -29,43 +27,19 @@ void draw(){
   
   background(0);
 
-//Step 3 call methods on the object
-myPlatform1.display();
-myPlatform2.display();
-myPlatform3.display();
-myPlatform4.display();
+//(John McCffrey, 2015)
+Player1.connected = false;
+
+for(int i = 0; i < platforms.length; i++){
+  platforms[i].display();
+  if(platIntersect(Player1, platforms[i])){ 
+  Player1.land(platforms[i].ypos);
+}
+}
 
 Player1.display();
 Player1.move();
 
-
-//Intersection for platform 1
-if(platIntersect( Player1, myPlatform1)){ 
-  fill(255, 255, 0, 100);
-  rect(width/2, height/2, width, height);
-  Player1.land(myPlatform1.ypos);
-}else{
-  Player1.connected = false;
-}
-//Intersection for platform 2
-if(platIntersect( Player1, myPlatform2)){
-  fill(255, 255, 0, 100);
-  rect(width/2, height/2, width, height);
-  Player1.land(myPlatform2.ypos);
-}
-//Intersection for platform 3
-if(platIntersect( Player1, myPlatform3)){
- fill(255, 255, 0, 100);
-  rect(width/2, height/2, width, height);
-  Player1.land(myPlatform3.ypos);
-}
-//Intersection for platform 4
-if(platIntersect( Player1, myPlatform4)){
-  fill(255, 255, 0, 100);
-  rect(width/2, height/2, width, height);
-  Player1.land(myPlatform4.ypos);
-}
-//(John McCffrey, 2015)
 }
 
 //(John McCffrey, 2015)
@@ -100,11 +74,6 @@ goRight = true;
 if(key == 'w' || keyCode == UP) {
 goUp = true;
 }
-
-if(key == 's' || keyCode == DOWN) {
-goDown = true;
-}
-
 }
     
 void keyReleased(){
@@ -119,9 +88,4 @@ goRight = false;
 if(key == 'w' || keyCode == UP) {
 goUp = false;
 }
-
-if(key == 's' || keyCode == DOWN) {
-goDown = false;
-}
-
 }
