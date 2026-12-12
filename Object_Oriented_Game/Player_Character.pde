@@ -4,7 +4,7 @@
 ////////////////////////////////////////////////////////////////////////////////////
 int size = 50;
 
-PVector pos = new PVector(400/2 - size/2 , 20);
+PVector pos = new PVector(290, 300);
 PVector vel = new PVector(0, 0);
 PVector acc = new PVector(0,0);
 
@@ -14,7 +14,6 @@ class Player{
   float ypos;
   float w = 50;
   float h = 50;
-  float speed;
   
   boolean connected;
   float g; //gravity
@@ -30,11 +29,13 @@ class Player{
     fill(c);
     ellipse(pos.x, pos.y, w, h); 
 }
+
 void land(float destY){
   vel.y = 0;
   connected = true;
   ypos = destY - h;
 }
+
 void move() {
  
   if(goLeft){
@@ -51,17 +52,20 @@ void move() {
     vel.x = 0;
   }
   if(goUp && connected == true) {
-    vel.y = -15;
+    vel.y = -12.5;
     connected = false;
   }
   if(connected == false){
     vel.y += g; //apply gravity when not connected to a platform
   }
-  if(pos.y > height){
-    pos.y = 0;
+  if(pos.y > height - h/2){
+    pos.y = height - h/2;
     vel.y= 0;
   }
     pos.add(vel);
+    
+    pos.x = constrain(pos.x, w/2, width - w/2); // keep the player character inside the canvas
+    
     xpos = pos.x;
     ypos = pos.y;
 

@@ -8,7 +8,6 @@ class Platform {
   float h = 20;
 
 //constructior
-//(John McCffrey, 2015)
    Platform(float startXpos, float startYpos){
      c = color(255);
      xpos = startXpos;

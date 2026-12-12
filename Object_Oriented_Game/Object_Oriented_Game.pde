@@ -3,11 +3,14 @@
 //Link: https://www.youtube.com/watch?v=c9ZxyS2vyiM&t=9s
 ////////////////////////////////////////////////////////////////////////////////////
 Player Player1;
+Spikes spikes;
 
 boolean goLeft = false;
 boolean goRight = false;
 boolean goUp = false;
 boolean goDown = false;
+
+boolean gameOver = false;
 
 Platform [] platforms;
 
@@ -15,17 +18,24 @@ void setup(){
   size(400, 400);
   
 platforms = new Platform[4];
-platforms[0] = new Platform(290, 390);
+platforms[0] = new Platform(290, 370);
 platforms[1] = new Platform(90, 280);
-platforms[2] = new Platform (330, 190);
-platforms[3] = new Platform(90, 110);
+platforms[2] = new Platform (330, 170);
+platforms[3] = new Platform(90, 100);
 
 Player1 = new Player();
+
+spikes = new Spikes(150, 390);
 }
 
 void draw(){
   
   background(0);
+  
+  if(gameOver){
+    drawEndScreen();
+    return;
+  }
 
 //(John McCffrey, 2015)
 Player1.connected = false;
@@ -37,12 +47,28 @@ for(int i = 0; i < platforms.length; i++){
 }
 }
 
+if(hitSpikes(Player1, spikes)){ 
+ fill(255);
+ rect(0, 0, width, height);
+ gameOver = true;
+}
+
 Player1.display();
 Player1.move();
 
+spikes.display();
+
+}
+
+void resetGame(){
+  pos.set(290, 295); //https://processing.org/reference/set_.html
+  vel.set(0,0);
+  Player1.connected = false;
+  gameOver = false;
 }
 
 //(John McCffrey, 2015)
+//platform intersection
 boolean platIntersect(Player p1, Platform p2) {
   //what is the dis on x-axis
   float disX = p1.xpos - p2.xpos;
@@ -61,8 +87,33 @@ boolean platIntersect(Player p1, Platform p2) {
       return false;
 }
 }
+// spike intersection
+
+boolean hitSpikes(Player p, Spikes s){
+  //what is the dis on x-axis
+  float disX = p.xpos - s.xpos;
+  //what is the dis on y-axis
+  float disY = p.ypos - s.ypos;
+  
+  //what is the combined half-widths
+  float combinedHW = p.w/2 + s.w/2;
+  //what is the combined half-heights
+  float combinedHH = p.h/2 + s.h/2;
+  
+  //check for intersection on x and y
+  if(abs(disX) < combinedHW && abs(disY) < combinedHH) {
+      return true;
+    } else{
+      return false;
+}
+}
 
 void keyPressed(){
+  
+if(key == ' ' && gameOver){
+  resetGame();
+}
+  
 if(key == 'a' || keyCode == LEFT) {
 goLeft = true;
 }
